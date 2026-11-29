@@ -27,7 +27,7 @@ navLinksContainer.querySelectorAll('a').forEach(link => {
 });
 
 /* ===== TYPING EFFECT ===== */
-const phrases = ['Full-Stack Web Developer', 'Web Hosting', 'PHP Developer', 'Python/Django' 'React.js builder'];
+const phrases = ['Full-Stack Web Developer', 'Web Hosting', 'PHP Developer', 'Python/Django', 'React.js builder'];
 const typedEl = document.getElementById('typed');
 let pIndex = 0, cIndex = 0, deleting = false;
 function type() {
