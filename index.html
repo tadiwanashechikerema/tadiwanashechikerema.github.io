@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tadiwanashe K. Chikerema</title>
+  <meta name="description" content="Portfolio of Tadiwanashe Kelvin Chikerema — Information Systems Graduate and Software Developer building live web applications with Python/Django, PHP, and JavaScript." />
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="portfolio" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor glow (desktop only) -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">TK<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="badge reveal-hero"><span class="dot"></span> Available for opportunities</div>
+      <h1 class="hero-name reveal-hero">TADIWANASHE K.<br>CHIKEREMA</h1>
+      <div class="hero-title reveal-hero">
+        <span id="typed"></span><span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-tagline reveal-hero">"I build and ship live web applications — from concept to a publicly accessible product."</p>
+      <div class="hero-buttons reveal-hero">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="assets/Tadiwanashe-Chikerema-CV.pdf" download class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-arrow" aria-label="Scroll down">↓</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">01 — About</span>
+        <h2>Who I Am</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img src="assets/profile.jpg" alt="Tadiwanashe Chikerema" />
+          <div class="photo-ring"></div>
+        </div>
+        <div class="about-text reveal">
+          <p>I'm a final-year <strong>Information Systems</strong> student at Women's University in Africa — final examinations completed, awaiting results — and a software developer with hands-on experience designing, building, and deploying <strong>live web applications</strong> using Python/Django and PHP.</p>
+          <p>I've taken projects from concept to publicly accessible products. I'm versatile, self-motivated, and a fast learner — comfortable working independently or in a team, and delivering under pressure.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-label">Live Projects</span></div>
+            <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Years Coding</span></div>
+            <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">Languages & Tools</span></div>
+          </div>
+          <div class="about-meta">
+            <span>📍 Ruwa, Zimbabwe</span>
+            <span>🗣 English, Shona</span>
+            <span>🚗 Class 2 Licence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">02 — Skills</span>
+        <h2>What I Work With</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Languages</h3>
+          <ul><li>Python</li><li>PHP</li><li>C++</li><li>Visual Basic</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Frameworks</h3>
+          <ul><li>Django</li><li>React.js</li></ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Web</h3>
+          <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Databases</h3>
+          <ul><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li></ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Tools & Platforms</h3>
+          <ul><li>Git / GitHub</li><li>AutoCAD</li><li>PythonAnywhere</li><li>cPanel</li></ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Other</h3>
+          <ul><li>Microsoft Office Suite</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">03 — Projects</span>
+        <h2>Live & Public</h2>
+        <p class="section-sub">All projects below are deployed and publicly accessible.</p>
+      </div>
+      <div class="projects-grid">
+
+        <article class="project-card reveal">
+          <div class="project-img"><img src="assets/africaograin.png" alt="Africa O Grain" loading="lazy"></div>
+          <div class="project-body">
+            <h3>Africa O Grain</h3>
+            <p>Stockfeed company website — built with Python/Django, deployed on PythonAnywhere.</p>
+            <div class="tags"><span>Django</span><span>Python</span><span>PythonAnywhere</span></div>
+            <a href="https://www.africaograin.co.zw" target="_blank" rel="noopener" class="project-link">Visit Live Site <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img"><img src="assets/cutitrend.png" alt="CutiTrend Group" loading="lazy"></div>
+          <div class="project-body">
+            <h3>CutiTrend Group</h3>
+            <p>Hardware store website — built with HTML, CSS and React.js.</p>
+            <div class="tags"><span>React.js</span><span>HTML</span><span>CSS</span></div>
+            <a href="https://www.cutitrendgroup.co.zw" target="_blank" rel="noopener" class="project-link">Visit Live Site <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img"><img src="assets/printsolution.png" alt="Print Solution" loading="lazy"></div>
+          <div class="project-body">
+            <h3>Print Solution</h3>
+            <p>Printing company website — built with HTML, CSS and JavaScript.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a href="https://printsolution.co.zw/" target="_blank" rel="noopener" class="project-link">Visit Live Site <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img"><img src="assets/ayaharea7.png" alt="Ayah Area 7" loading="lazy"></div>
+          <div class="project-body">
+            <h3>Ayah Area 7</h3>
+            <p>Youth church website — built with Python/Django, deployed on PythonAnywhere.</p>
+            <div class="tags"><span>Django</span><span>Python</span><span>PythonAnywhere</span></div>
+            <a href="https://ayaharea7.pythonanywhere.com" target="_blank" rel="noopener" class="project-link">Visit Live Site <span>→</span></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">04 — Experience</span>
+        <h2>Where I've Worked</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Attachment</span>
+            <h3>Software Developer — Tano Digital Solutions</h3>
+            <p>Built and deployed real client websites, working as a developer in a professional team.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <h3>Brand Ambassador — InnBucks</h3>
+            <p>Represented the InnBucks brand and promoted its products and services to customers. Educated customers on how to use the app and onboarded new users.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">05 — Education</span>
+        <h2>Academic Background</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 – 2026</span>
+            <h3>BSc Honours in Information Systems</h3>
+            <p>Women's University in Africa — final examinations completed, awaiting results.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2021 – 2022</span>
+            <h3>A Level: Business Studies & Economics</h3>
+            <p>Goromonzi High School.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2016 – 2019</span>
+            <h3>O Level — 8 Subjects</h3>
+            <p>Mazowe High School — including English, Mathematics and Science.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">06 — Contact</span>
+        <h2>Let's Build Something</h2>
+        <p class="section-sub">Have a project or opportunity? Reach out — I reply fast.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <a href="mailto:kelvinchikerema9@gmail.com" class="contact-item"><span>✉</span> kelvinchikerema9@gmail.com</a>
+          <a href="tel:+263776800782" class="contact-item"><span>📞</span> +263 776 800 782</a>
+          <a href="https://wa.me/263776800782" target="_blank" rel="noopener" class="contact-item"><span>💬</span> WhatsApp</a>
+          <a href="https://www.linkedin.com/in/tadiwanashe-chikerema-7b19a4336" target="_blank" rel="noopener" class="contact-item"><span>in</span> LinkedIn</a>
+          <a href="https://github.com/papakel-glitch" target="_blank" rel="noopener" class="contact-item"><span>⌨</span> GitHub</a>
+        </div>
+        <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/mjywdzld" method="POST">
+          <div class="form-group">
+            <input type="text" name="name" id="name" required placeholder=" " />
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" id="email" required placeholder=" " />
+            <label for="email">Your Email</label>
+          </div>
+          <div class="form-group">
+            <textarea name="message" id="message" rows="5" required placeholder=" "></textarea>
+            <label for="message">Your Message</label>
+          </div>
+          <button type="submit" class="btn btn-primary form-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="spinner"></span>
+          </button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Tadiwanashe K. Chikerema — Built with care, deployed on GitHub Pages.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
