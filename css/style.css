@@ -448,41 +448,59 @@ body, html {
   }
 }
 
-/* ===== ANIMATED TIMELINE LINE ===== */
 
-/* First, make the line a solid, slightly faint teal */
+/* ===== ANIMATED TIMELINE LINE & FILLING DOTS ===== */
+
+/* 1. The Line */
 .timeline::before {
-  background: rgba(0, 217, 163, 0.3) !important;
+  background: rgba(0, 217, 163, 0.2) !important;
   width: 2px;
 }
 
-/* Then, add a glowing dot that travels down the line */
+/* 2. The Travelling Light */
 .timeline::after {
   content: '';
   position: absolute;
   left: 7px;
   top: 0;
   width: 2px;
-  height: 50px; /* The length of the glowing trail */
+  height: 40px; 
   background: linear-gradient(180deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: travelDown 3s linear infinite;
+  box-shadow: 0 0 12px var(--accent);
+  animation: travelDown 4s linear infinite;
 }
 
-/* The movement animation */
 @keyframes travelDown {
-  0% {
-    top: 0;
-    opacity: 0;
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* 3. The Filling Dots */
+/* We override the old pulse and give it a synced "fill" animation */
+.timeline-dot {
+  animation: fillDot 4s infinite !important; /* Same 4s duration as the line */
+}
+
+/* Stagger the dots so they fill one after the other as the light travels down */
+.timeline-item:nth-child(1) .timeline-dot { animation-delay: 0.5s !important; }
+.timeline-item:nth-child(2) .timeline-dot { animation-delay: 2s !important; }
+.timeline-item:nth-child(3) .timeline-dot { animation-delay: 3.5s !important; }
+
+@keyframes fillDot {
+  0%, 15% { 
+    background: var(--bg); /* Empty at first */
+    box-shadow: 0 0 0 0 transparent; 
   }
-  10% {
-    opacity: 1;
+  20%, 50% { 
+    background: var(--accent); /* Fills with teal */
+    box-shadow: 0 0 15px var(--accent), inset 0 0 5px #fff; /* Glows brightly */
+    transform: scale(1.15); /* Slightly pops in size */
   }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%; /* Travels all the way to the bottom */
-    opacity: 0;
+  60%, 100% { 
+    background: var(--bg); /* Fades back to empty */
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
   }
 }
