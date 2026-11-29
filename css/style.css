@@ -447,3 +447,42 @@ body, html {
     padding: 1.2rem;
   }
 }
+
+/* ===== ANIMATED TIMELINE LINE ===== */
+
+/* First, make the line a solid, slightly faint teal */
+.timeline::before {
+  background: rgba(0, 217, 163, 0.3) !important;
+  width: 2px;
+}
+
+/* Then, add a glowing dot that travels down the line */
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 2px;
+  height: 50px; /* The length of the glowing trail */
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: travelDown 3s linear infinite;
+}
+
+/* The movement animation */
+@keyframes travelDown {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%; /* Travels all the way to the bottom */
+    opacity: 0;
+  }
+}
