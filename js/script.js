@@ -178,49 +178,44 @@ const SUPABASE_ANON_KEY = 'sb_publishable_mM2W4muTdcekNEoIQFbFCw_8kCKL2pz';
 
 const viewerElement = document.getElementById('live-viewers');
 
-// This check now correctly looks for 'PASTE_YOUR_KEY_HERE'
 if (viewerElement && SUPABASE_ANON_KEY !== 'PASTE_YOUR_KEY_HERE') {
-  const myVisitorId = Math.random().toString(36).substring(2, 15);
+  // Initialize the official Supabase client
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  
+  // Create a unique ID for this tab
+  const myVisitorId = Math.random().toString(36).substring(2, 10);
+  
   let currentViewers = new Set();
 
-  const wsUrl = `wss://xbbaomkwwpotenbahh.supabase.co/realtime/v1/websocket?apikey=${SUPABASE_ANON_KEY}&vsn=1.0.0`;
-  
-  const socket = new WebSocket(wsUrl);
+  // Join the 'portfolio' room
+  const channel = supabaseClient.channel('portfolio_room', {
+    config: {
+      presence: {
+        key: myVisitorId,
+      },
+    },
+  });
 
-  socket.onopen = () => {
-    socket.send(JSON.stringify({
-      topic: "realtime:public:room:portfolio",
-      event: "phx_join",
-      payload: { config: { broadcast: { self: true }, presence: { key: myVisitorId } } },
-      ref: "1"
-    }));
-
-    socket.send(JSON.stringify({
-      topic: "realtime:public:room:portfolio",
-      event: "presence_state",
-      payload: {},
-      ref: "2"
-    }));
-  };
-
-  socket.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-
-    if (data.event === "presence_state" || data.event === "presence_diff") {
-      if (data.payload.joins) {
-        Object.keys(data.payload.joins).forEach(key => currentViewers.add(key));
-      }
-      if (data.payload.leaves) {
-        Object.keys(data.payload.leaves).forEach(key => currentViewers.delete(key));
-      }
-      
-      viewerElement.textContent = currentViewers.size;
+  // Listen for users joining or leaving
+  channel.on('presence', { event: 'sync' }, () => {
+    // Get the state of everyone in the room
+    const state = channel.presenceState();
+    
+    // Count how many unique IDs are in the room
+    let count = 0;
+    for (const id in state) {
+      count += state[id].length;
     }
-  };
+    
+    // Update the HTML number
+    viewerElement.textContent = count;
+  });
 
-  socket.onerror = (error) => {
-    console.error("Supabase WebSocket error:", error);
-    viewerElement.textContent = "1"; 
-  };
-}
+  // Connect to the room
+  channel.subscribe(async (status) => {
+    if (status === 'SUBSCRIBED') {
+      // Broadcast that I am here
+      await channel.track({ online_at: new Date().toISOString() });
+    }
+  });
 }
