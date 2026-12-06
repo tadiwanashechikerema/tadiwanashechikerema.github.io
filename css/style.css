@@ -481,3 +481,67 @@ img { display: block; max-width: 100%; }
     transform: scale(1);
   }
 }
+
+/* ===== FIXED LIVE VIEWERS CARD (BOTTOM LEFT) ===== */
+.live-viewers-card {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem; /* Positioned on the left */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(10, 14, 23, 0.75); /* Dark glass */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 217, 163, 0.3); /* Teal border */
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.live-viewers-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.live-text {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.live-text strong {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* The glowing green dot animation */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulseLive 1.5s infinite;
+}
+
+@keyframes pulseLive {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 217, 163, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 217, 163, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 217, 163, 0); }
+}
+
+/* Responsive fix for small phones */
+@media (max-width: 500px) {
+  .live-viewers-card {
+    left: 1.5rem; /* Adjusted for mobile */
+    bottom: 1.5rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .live-text {
+    font-size: 0.75rem;
+  }
+}
