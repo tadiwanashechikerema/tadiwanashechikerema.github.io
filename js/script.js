@@ -178,17 +178,16 @@ const SUPABASE_ANON_KEY = 'sb_publishable_mM2W4muTdcekNEoIQFbFCw_8kCKL2pz';
 
 const viewerElement = document.getElementById('live-viewers');
 
-if (viewerElement && SUPABASE_ANON_KEY !== 'sb_publishable_mM2W4muTdcekNEoIQFbFCw_8kCKL2pz') {
+// This check now correctly looks for 'PASTE_YOUR_KEY_HERE'
+if (viewerElement && SUPABASE_ANON_KEY !== 'PASTE_YOUR_KEY_HERE') {
   const myVisitorId = Math.random().toString(36).substring(2, 15);
   let currentViewers = new Set();
 
-  // The new Supabase Realtime URL for WebSockets
   const wsUrl = `wss://xbbaomkwwpotenbahh.supabase.co/realtime/v1/websocket?apikey=${SUPABASE_ANON_KEY}&vsn=1.0.0`;
   
   const socket = new WebSocket(wsUrl);
 
   socket.onopen = () => {
-    // 1. Join the Presence room
     socket.send(JSON.stringify({
       topic: "realtime:public:room:portfolio",
       event: "phx_join",
@@ -196,7 +195,6 @@ if (viewerElement && SUPABASE_ANON_KEY !== 'sb_publishable_mM2W4muTdcekNEoIQFbFC
       ref: "1"
     }));
 
-    // 2. Announce presence
     socket.send(JSON.stringify({
       topic: "realtime:public:room:portfolio",
       event: "presence_state",
@@ -216,7 +214,6 @@ if (viewerElement && SUPABASE_ANON_KEY !== 'sb_publishable_mM2W4muTdcekNEoIQFbFC
         Object.keys(data.payload.leaves).forEach(key => currentViewers.delete(key));
       }
       
-      // Update the HTML
       viewerElement.textContent = currentViewers.size;
     }
   };
@@ -225,4 +222,5 @@ if (viewerElement && SUPABASE_ANON_KEY !== 'sb_publishable_mM2W4muTdcekNEoIQFbFC
     console.error("Supabase WebSocket error:", error);
     viewerElement.textContent = "1"; 
   };
+}
 }
