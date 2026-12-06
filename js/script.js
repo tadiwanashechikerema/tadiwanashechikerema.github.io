@@ -173,7 +173,7 @@ const navObserver = new IntersectionObserver((entries) => {
 sections.forEach(section => navObserver.observe(section));
 
 /* ===== SUPABASE LIVE VIEWERS ===== */
-const SUPABASE_URL = 'https://xbbaomkwwpotenbahh.supabase.co';
+const SUPABASE_URL = 'https://xbbsaomkwvwpotenbahh.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhiYnNhb21rd3Z3cG90ZW5iYWhoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1Njc3MTIsImV4cCI6MjExMjE0MzcxMn0.35yU-bk2sH7Ejxw700_lM5k7oA9LVYoC0fhRTCeGc7s';
 
 const viewerElement = document.getElementById('live-viewers');
