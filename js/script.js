@@ -171,3 +171,58 @@ const navObserver = new IntersectionObserver((entries) => {
 });
 
 sections.forEach(section => navObserver.observe(section));
+
+/* ===== SUPABASE LIVE VIEWERS ===== */
+const SUPABASE_URL = 'https://xbbaomkwwpotenbahh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_mM2W4muTdcekNEoIQFbFCw_8kCKL2pz';
+
+const viewerElement = document.getElementById('live-viewers');
+
+if (viewerElement && SUPABASE_ANON_KEY !== 'sb_publishable_mM2W4muTdcekNEoIQFbFCw_8kCKL2pz') {
+  const myVisitorId = Math.random().toString(36).substring(2, 15);
+  let currentViewers = new Set();
+
+  // The new Supabase Realtime URL for WebSockets
+  const wsUrl = `wss://xbbaomkwwpotenbahh.supabase.co/realtime/v1/websocket?apikey=${SUPABASE_ANON_KEY}&vsn=1.0.0`;
+  
+  const socket = new WebSocket(wsUrl);
+
+  socket.onopen = () => {
+    // 1. Join the Presence room
+    socket.send(JSON.stringify({
+      topic: "realtime:public:room:portfolio",
+      event: "phx_join",
+      payload: { config: { broadcast: { self: true }, presence: { key: myVisitorId } } },
+      ref: "1"
+    }));
+
+    // 2. Announce presence
+    socket.send(JSON.stringify({
+      topic: "realtime:public:room:portfolio",
+      event: "presence_state",
+      payload: {},
+      ref: "2"
+    }));
+  };
+
+  socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if (data.event === "presence_state" || data.event === "presence_diff") {
+      if (data.payload.joins) {
+        Object.keys(data.payload.joins).forEach(key => currentViewers.add(key));
+      }
+      if (data.payload.leaves) {
+        Object.keys(data.payload.leaves).forEach(key => currentViewers.delete(key));
+      }
+      
+      // Update the HTML
+      viewerElement.textContent = currentViewers.size;
+    }
+  };
+
+  socket.onerror = (error) => {
+    console.error("Supabase WebSocket error:", error);
+    viewerElement.textContent = "1"; 
+  };
+}
